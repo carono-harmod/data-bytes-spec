@@ -1,0 +1,48 @@
+{
+  "specification": "harmod.data-bytes@0.1.0",
+  "status": "candidate",
+  "cases": [
+    {
+      "id": "BYTES-001",
+      "requirements": [
+        "DATA-BYTES-001",
+        "DATA-BYTES-002"
+      ],
+      "contract": "harmod.data.bytes",
+      "operation": "receive",
+      "input": {
+        "encoding": "base64",
+        "data": "AP8A",
+        "metadata": {
+          "name": "example.bin",
+          "custom": true
+        }
+      },
+      "expected": {
+        "encoding": "base64",
+        "data": "AP8A",
+        "metadata": {
+          "name": "example.bin",
+          "custom": true
+        }
+      }
+    },
+    {
+      "id": "BYTES-002",
+      "requirements": [
+        "DATA-BYTES-001",
+        "DATA-BYTES-002"
+      ],
+      "contract": "harmod.data.bytes",
+      "operation": "receive",
+      "input": {
+        "encoding": "base64",
+        "data": "!"
+      },
+      "expectedError": [
+        "INVALID_ENCODING",
+        "INVALID_INPUT"
+      ]
+    }
+  ]
+}
